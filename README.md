@@ -19,6 +19,7 @@ Es el módulo de **lo que se vende y lo que se usa**: los productos de la tienda
 - [Contrato de insumos](./docs/api/contrato-insumos.md)
 - [Contrato de la tienda](./docs/api/contrato-tienda.md): carrito, compras, pagos, plazos, reintegros, promociones y avisos.
 - [Contrato interno](./docs/api/contrato-interno.md): el descuento de stock que pide Pacientes.
+- [Decisiones del grupo, sección 4](https://github.com/romeroppau/PAW--ApiGateway--TPIntegrador/blob/main/DECISIONES.md#4-máximo-de-stock): el máximo de stock (1.000.000 de unidades por producto o insumo y hasta 100.000 por carga o retiro) y por qué.
 - [Contrato del ApiGateway](https://github.com/romeroppau/PAW--ApiGateway--TPIntegrador/blob/main/api/CONTRATO_API_ApiGateway.md): reglas comunes a todos los módulos.
 
 ---
