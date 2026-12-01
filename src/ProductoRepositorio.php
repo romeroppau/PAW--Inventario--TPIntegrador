@@ -388,7 +388,7 @@ class ProductoRepositorio
         $consulta = $this->db->prepare($sql . ' ORDER BY m.fecha DESC, m.id DESC');
         $consulta->execute($parametros);
 
-        return array_map(fn (array $fila) => [
+        $movimientos = array_map(fn (array $fila) => [
             'id' => (int) $fila['id'],
             'fecha' => $fila['fecha'],
             'tipo' => $fila['tipo'],
@@ -406,6 +406,28 @@ class ProductoRepositorio
                 'vencimiento' => $fila['lote_vencimiento'],
             ],
         ] + ReferenciaMovimiento::de($fila['id_operacion']), $consulta->fetchAll());
+
+        return $this->conFactura($movimientos);
+    }
+
+    // A cada movimiento de una compra le agrega compra_tiene_factura: si la compra ya tiene factura (un pago
+    // aprobado, como tiene_factura de las compras). La salida de una venta se registra al hacer la compra,
+    // antes del pago: una compra sin pagar o cancelada no tiene factura y no se enlaza (devolución del 29/11).
+    private function conFactura(array $movimientos): array
+    {
+        $numeros = array_values(array_unique(array_filter(array_column($movimientos, 'compra'))));
+        $conFactura = [];
+        if ($numeros !== []) {
+            $consulta = $this->db->prepare(
+                'SELECT f.numero FROM factura_compra f
+                 WHERE f.numero IN (' . implode(',', array_fill(0, count($numeros), '?')) . ")
+                   AND EXISTS (SELECT 1 FROM pago p WHERE p.factura_compra_id = f.id AND p.estado = 'APROBADO')"
+            );
+            $consulta->execute($numeros);
+            $conFactura = array_flip($consulta->fetchAll(PDO::FETCH_COLUMN));
+        }
+
+        return array_map(fn (array $m) => $m['compra'] === null ? $m : $m + ['compra_tiene_factura' => isset($conFactura[$m['compra']])], $movimientos);
     }
 
     // Pasa una fila de MySQL al formato del contrato: números como números, booleanos como booleanos,

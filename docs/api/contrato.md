@@ -435,6 +435,7 @@ Historial de movimientos de un producto, del más reciente al más antiguo.
 
 - `producto_id` y `producto`: el producto (su nombre).
 - `consulta_id` y `compra` (Entrega 5): de dónde salió el movimiento, para enlazarlo. `consulta_id` es la consulta en la que se usó (motivo `CONSULTA`); `compra`, el número de la compra de la tienda (`V-000123`, motivos `VENTA` y `VENTA_CANCELADA`). Si no corresponde, `null`. Salen del `id_operacion` del movimiento (`src/ReferenciaMovimiento.php`).
+- `compra_tiene_factura` (29/11): solo en los movimientos de una compra (`compra` no es `null`). `true` si la compra ya tiene factura (un pago aprobado, como `tiene_factura` de las compras). La salida de una venta se registra al hacer la compra, antes del pago: una compra sin pagar o cancelada sin pagar no tiene factura, y la pantalla no la enlaza.
 
 **Errores:** `400 { "error": "Datos inválidos", "campos": { "desde": "..." } }` si una fecha no tiene el formato `AAAA-MM-DD` o `desde` es posterior a `hasta`.
 
