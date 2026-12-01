@@ -177,3 +177,17 @@ Tiene que devolver `{"estado":"funciona","modulo":"Inventario"}`.
 
 - **Huellitas** (programa de puntos): las columnas `huellitas` de `producto` existen, pero no se usan.
 - **Recompra de alimento** y **productos recomendados según la mascota** (`etapa_vida` y `peso_kg` de `producto` quedan sin usar).
+
+## Uso de inteligencia artificial
+
+Usamos **Claude Code** (de Anthropic), con el modelo **Claude Opus 5.5**, como asistente de programación.
+
+**Para qué la usamos:** para escribir y revisar código, pruebas (PHPUnit, la integración del Gateway y Playwright) y documentación (contratos de la API, README y DECISIONES.md).
+
+**Qué decidimos nosotros:** qué hace el sistema y cómo tiene que funcionar. Las reglas quedaron escritas en [DECISIONES.md](https://github.com/romeroppau/PAW--ApiGateway--TPIntegrador/blob/main/DECISIONES.md).
+
+**Cómo lo revisamos:** nada entró a `dev` sin las pruebas unitarias, la integración completa del Gateway y las pruebas de Playwright en verde en GitHub Actions. Además, probamos las pantallas a mano antes de mergear.
+
+**Cómo se ve en el historial:** cada commit hecho con ayuda de la IA termina con la línea `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Para listarlos: `git log --grep="Co-Authored-By: Claude"`.
+
+**En este repo** la usamos desde el 18/11/2026, en la tienda (carrito, pago con Mercado Pago, plazos, cancelaciones, reintegros, facturas y avisos), los insumos y los movimientos de stock.
